@@ -55,7 +55,7 @@ export const RELEASE = {
 export const PROJECT = {
   appRepo: "https://github.com/rakeshjagganadh/Melora",
   coreRepo: "https://github.com/rakeshjagganadh/Melora-Core",
-  licenseName: "GPL-3.0-or-later",
+  licenseName: "GPL-3.0",
   licenseUrl: "https://www.gnu.org/licenses/gpl-3.0.html",
 };
 
@@ -64,5 +64,6 @@ export function assetUrl(asset) {
 }
 
 export function formatSize(bytes) {
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  // Decimal MB everywhere on the page, matching how the release page reports sizes.
+  return `${(bytes / 1_000_000).toFixed(1)} MB`;
 }
