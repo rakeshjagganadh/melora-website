@@ -58,6 +58,7 @@ if (document.documentElement.classList.contains("reveal-armed")) {
 const tabs = [...document.querySelectorAll(".tour-tab")];
 const panels = [...document.querySelectorAll(".tour-panel")];
 function selectTab(tab, focus = false) {
+  document.querySelector(".tour-tabs")?.classList.add("scrolled-once");
   tabs.forEach((t) => {
     const active = t === tab;
     t.classList.toggle("is-active", active);
@@ -69,6 +70,9 @@ function selectTab(tab, focus = false) {
     p.classList.toggle("is-active", active);
     p.hidden = !active;
   });
+  if (window.matchMedia("(max-width: 1024px)").matches) {
+    tab.scrollIntoView({ inline: "center", block: "nearest" });
+  }
   if (focus) tab.focus();
 }
 tabs.forEach((tab, index) => {
