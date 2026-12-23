@@ -90,10 +90,16 @@ tabs.forEach((tab, index) => {
   });
 });
 
+// Pre-decode tour images so the first tab switch never flashes an empty frame.
+document.querySelectorAll(".tour-panel img").forEach((img) => {
+  img.decode?.().catch(() => {});
+});
+
 // Release data: version chips and the checksum table.
 const chips = document.getElementById("version-chips");
 if (chips) {
-  chips.textContent = `v${RELEASE.versionName} · build ${RELEASE.versionCode} · Full · ${RELEASE.publishedAt}`;
+  const date = RELEASE.publishedAt.replaceAll("-", "‑");
+  chips.textContent = `v${RELEASE.versionName} · build ${RELEASE.versionCode} · Full · ${date}`;
 }
 const tbody = document.getElementById("checksum-rows");
 if (tbody) {

@@ -28,7 +28,9 @@
     <link rel="preload" href="/fonts/material-symbols.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
     <script>
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      if (window.location.hash) {
+        document.documentElement.style.scrollBehavior = "auto";
+      } else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
         document.documentElement.classList.add("reveal-armed");
       }
     </script>
@@ -102,7 +104,7 @@
             <div class="phone-frame">
               <img
                 src="/shots2/home.jpg"
-                alt="MELORA Home screen with shelves, mood chips and the glass bottom bar"
+                alt="MELORA Home screen with shelves and mood chips"
                 width="820"
                 height="1678"
                 fetchpriority="high"
@@ -148,14 +150,14 @@
                 </div>
               </article>
               <article class="tour-panel" role="tabpanel" id="panel-player" aria-labelledby="tab-player" data-panel="player" hidden>
-                <div class="tour-shot"><img src="/shots2/player-classic.jpg" alt="Now Playing screen with artwork, progress and transport controls" width="820" height="1678" decoding="async" /></div>
+                <div class="tour-shot"><img src="/shots2/player-apple.jpg" alt="Now Playing screen with artwork, progress and transport controls" width="700" height="1433" decoding="async" /></div>
                 <div class="tour-copy">
                   <h3>The player, in four layouts</h3>
                   <p>Pick one of four Now Playing layouts in Settings, then keep listening in the background with the screen off. The queue can be reordered, and radio can keep the queue going when it runs out.</p>
                 </div>
               </article>
               <article class="tour-panel" role="tabpanel" id="panel-lyrics" aria-labelledby="tab-lyrics" data-panel="lyrics" hidden>
-                <div class="tour-shot"><img src="/shots2/lyrics.jpg" alt="Full-screen lyrics with the current line highlighted while the song plays" width="820" height="1678" decoding="async" /></div>
+                <div class="tour-shot"><img src="/shots2/lyrics.jpg" alt="Now Playing screen with artwork, transport controls and a lyric line visible" width="820" height="1678" decoding="async" /></div>
                 <div class="tour-copy">
                   <h3>Lyrics that follow the song</h3>
                   <p>Synced lyrics, including word-synced lines where a provider has them, can come from SimpMusic Lyrics, YouTube, LRCLIB, BetterLyrics or Spotify, and they are cached for offline use where available. You can shift lyric timing by a set offset, switch rendering style, or type lyrics yourself for a song no provider covers.</p>
