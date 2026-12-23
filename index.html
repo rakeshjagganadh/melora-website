@@ -13,7 +13,7 @@
     <meta property="og:title" content="MELORA | Premium Android Music Player" />
     <meta
       property="og:description"
-      content="Music, wrapped in glass. A premium Android music player with synced lyrics, offline downloads and your listening story."
+      content="Music, wrapped in glass. Stream from YouTube Music and YouTube on Android, with background playback and offline downloads."
     />
     <meta property="og:image" content="/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -25,7 +25,15 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/material-symbols.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      if (window.location.hash) {
+        document.documentElement.style.scrollBehavior = "auto";
+      } else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("reveal-armed");
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +41,7 @@
     <header class="site-header" id="site-header">
       <nav class="nav container" aria-label="Primary">
         <a class="brand" href="#top" aria-label="MELORA home">
-          <img class="brand-icon" src="/icon-512.png" alt="" width="34" height="34" />
+          <img class="brand-icon" src="/icon-96.png" alt="" width="34" height="34" />
           <span class="brand-word">MELORA</span>
         </a>
         <button
@@ -44,15 +52,15 @@
           aria-controls="nav-menu"
           aria-label="Open menu"
         >
-          <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-chevron-down" /></svg>
+          <span class="msr" aria-hidden="true">keyboard_arrow_down</span>
         </button>
         <div class="nav-menu" id="nav-menu">
           <ul class="nav-links">
-            <li><a href="#showcase">Showcase</a></li>
-            <li><a href="#experience">Liquid Glass</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#platforms">Platforms</a></li>
-            <li><a href="#open-source">Open Source</a></li>
+            <li><a href="#tour">Tour</a></li>
+            <li><a href="#glass">Liquid Glass</a></li>
+            <li><a href="#story">Your story</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#updates">Updates</a></li>
           </ul>
           <div class="nav-actions">
             <a
@@ -73,36 +81,32 @@
     <main id="main">
       <!-- Hero -->
       <section class="hero" id="top">
-        <div class="hero-bg" aria-hidden="true">
-          <img src="/icon-512.png" alt="" />
-        </div>
-        <div class="container hero-grid">
+        <div class="hero-grid container">
           <div class="hero-copy">
-            <p class="eyebrow">Melora for Android</p>
             <h1>Music, wrapped<br />in glass.</h1>
             <p class="hero-sub">
-              A premium Android music player with a Liquid Glass interface, synced lyrics,
-              offline downloads and your own listening story.
+              Stream from YouTube Music and YouTube on Android, with background
+              playback and offline downloads.
             </p>
             <div class="hero-ctas">
               <a
                 class="btn btn-primary"
                 id="hero-download"
-                href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-arm64-v8a-release.apk"
+                href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-universal-release.apk"
               >
-                <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-download" /></svg>
+                <span class="msr" aria-hidden="true">download</span>
                 Download for Android
               </a>
-              <a class="btn btn-ghost" href="#showcase">Explore the app</a>
+              <a class="btn btn-ghost" href="#tour">See the tour</a>
             </div>
           </div>
           <div class="hero-phone">
             <div class="phone-frame">
               <img
-                src="/shots/home.jpg"
-                alt="MELORA Home screen with shelves, mood chips and the glass bottom bar"
-                width="760"
-                height="1699"
+                src="/shots2/home.jpg"
+                alt="MELORA Home screen with shelves and mood chips"
+                width="820"
+                height="1678"
                 fetchpriority="high"
               />
             </div>
@@ -110,216 +114,319 @@
         </div>
       </section>
 
-      <!-- Showcase -->
-      <section class="section" id="showcase">
+      <!-- Tour -->
+      <section class="section" id="tour">
         <div class="container">
-          <h2 class="section-title">Real screens,<br />no mockup theatre.</h2>
+          <h2 class="section-title">Take the tour.</h2>
           <p class="section-lead">
-            Every screen below is a capture from the current release running on a real device.
+            Real screens from the current release, running on a real phone.
+            Pick a screen to see what it does.
           </p>
-          <div class="mosaic">
-            <figure class="shot shot-tall">
-              <img
-                src="/shots/player.jpg"
-                alt="Now Playing screen with artwork, progress bar and transport controls"
-                width="760"
-                height="1699"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <strong>Now Playing</strong>
-                Artwork-led playback with artist-tinted colour, queue and output controls.
-              </figcaption>
-            </figure>
-            <figure class="shot">
-              <img
-                src="/shots/lyrics.jpg"
-                alt="Now Playing with the current synced lyric line above the progress bar"
-                width="760"
-                height="1699"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <strong>Synced lyrics</strong>
-                The current line stays in view while the song plays.
-              </figcaption>
-            </figure>
-            <figure class="shot">
-              <img
-                src="/shots/library.jpg"
-                alt="Library screen with favorites, most played, downloaded and cached collections"
-                width="760"
-                height="1699"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <strong>Your library</strong>
-                Favorites, most played, downloads and cache in one place.
-              </figcaption>
-            </figure>
-            <figure class="shot shot-wide">
-              <img
-                src="/shots/search.jpg"
-                alt="Search screen with results for songs and artists"
-                width="760"
-                height="1699"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <strong>Search</strong>
-                Songs, artists, albums and playlists, instantly.
-              </figcaption>
-            </figure>
+          <div class="tour">
+            <div class="tour-tabs" role="tablist" aria-label="App screens">
+              <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" class="tour-tab is-active" data-tab="home">
+                <span class="msr" aria-hidden="true">home</span> Home
+              </button>
+              <button type="button" role="tab" id="tab-player" aria-controls="panel-player" aria-selected="false" tabindex="-1" class="tour-tab" data-tab="player">
+                <span class="msr" aria-hidden="true">play_circle</span> Now Playing
+              </button>
+              <button type="button" role="tab" id="tab-lyrics" aria-controls="panel-lyrics" aria-selected="false" tabindex="-1" class="tour-tab" data-tab="lyrics">
+                <span class="msr" aria-hidden="true">lyrics</span> Lyrics
+              </button>
+              <button type="button" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" tabindex="-1" class="tour-tab" data-tab="library">
+                <span class="msr" aria-hidden="true">library_music</span> Library
+              </button>
+              <button type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" tabindex="-1" class="tour-tab" data-tab="search">
+                <span class="msr" aria-hidden="true">search</span> Search
+              </button>
+            </div>
+
+            <div class="tour-panels">
+              <article class="tour-panel is-active" role="tabpanel" id="panel-home" aria-labelledby="tab-home" data-panel="home">
+                <div class="tour-shot"><img src="/shots2/home-tour.jpg" alt="Home screen with music shelves and mood chips" width="820" height="1681" decoding="async" /></div>
+                <div class="tour-copy">
+                  <h3>Start where you left off</h3>
+                  <p>Your Home surfaces music from YouTube Music and YouTube, and it works signed out. Some shelves, including the live Station shelf, appear only when you are signed in to YouTube.</p>
+                </div>
+              </article>
+              <article class="tour-panel" role="tabpanel" id="panel-player" aria-labelledby="tab-player" data-panel="player" hidden>
+                <div class="tour-shot"><img src="/shots2/player-apple.jpg" alt="Now Playing screen with artwork, progress and transport controls" width="700" height="1433" decoding="async" /></div>
+                <div class="tour-copy">
+                  <h3>The player, in four layouts</h3>
+                  <p>Pick one of four Now Playing layouts in Settings, then keep listening in the background with the screen off. The queue can be reordered, and radio can keep the queue going when it runs out.</p>
+                </div>
+              </article>
+              <article class="tour-panel" role="tabpanel" id="panel-lyrics" aria-labelledby="tab-lyrics" data-panel="lyrics" hidden>
+                <div class="tour-shot"><img src="/shots2/lyrics.jpg" alt="Now Playing screen with artwork, transport controls and a lyric line visible" width="820" height="1678" decoding="async" /></div>
+                <div class="tour-copy">
+                  <h3>Lyrics that follow the song</h3>
+                  <p>Synced lyrics, including word-synced lines where a provider has them, can come from SimpMusic Lyrics, YouTube, LRCLIB, BetterLyrics or Spotify, and they are cached for offline use where available. You can shift lyric timing by a set offset, switch rendering style, or type lyrics yourself for a song no provider covers.</p>
+                </div>
+              </article>
+              <article class="tour-panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" data-panel="library" hidden>
+                <div class="tour-shot"><img src="/shots2/library.jpg" alt="Library with favorites, most played, downloaded and cached collections" width="820" height="1678" decoding="async" /></div>
+                <div class="tour-copy">
+                  <h3>Your library, on your device</h3>
+                  <p>Liked songs, local playlists and downloads are stored on your phone. Monthly recap playlists appear in Library when local listening history is turned on.</p>
+                </div>
+              </article>
+              <article class="tour-panel" role="tabpanel" id="panel-search" aria-labelledby="tab-search" data-panel="search" hidden>
+                <div class="tour-shot"><img src="/shots2/search.jpg" alt="Search results for songs and artists" width="820" height="1678" decoding="async" /></div>
+                <div class="tour-copy">
+                  <h3>Search, then recognise a song</h3>
+                  <p>Search and browse YouTube Music and YouTube, then play audio, or video where the track is a video. On Android, a 12 second microphone recording in Search can be matched to identify a song playing nearby.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="styles-lineup">
+            <h3 class="styles-title">Four ways to play</h3>
+            <div class="styles-grid">
+              <figure class="style-card">
+                <div class="crop crop-style"><img src="/shots2/player-classic.jpg" alt="Classic Now Playing layout" width="700" height="1433" loading="lazy" decoding="async" /></div>
+                <figcaption><strong>Classic</strong><span>The default layout, inspired by Spotify.</span></figcaption>
+              </figure>
+              <figure class="style-card">
+                <div class="crop crop-style"><img src="/shots2/player-apple.jpg" alt="Apple Music style Now Playing layout" width="700" height="1433" loading="lazy" decoding="async" /></div>
+                <figcaption><strong>Apple Music</strong><span>A layout inspired by Apple Music.</span></figcaption>
+              </figure>
+              <figure class="style-card">
+                <div class="crop crop-style"><img src="/shots2/player-soundcloud.jpg" alt="SoundCloud style Now Playing layout with controls over artwork" width="700" height="1433" loading="lazy" decoding="async" /></div>
+                <figcaption><strong>SoundCloud</strong><span>Inspired by SoundCloud, with timed comments where available.</span></figcaption>
+              </figure>
+              <div class="style-card style-text">
+                <span class="msr" aria-hidden="true">tune</span>
+                <strong>Material 3 Expressive</strong>
+                <p>A fourth layout in Google's Material 3 Expressive language. Pick any of the four in Settings.</p>
+                <p class="style-note">All four are MELORA-made layouts inspired by the named apps. None of them is an official player from Spotify, Apple, SoundCloud or Google.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Liquid Glass experience -->
-      <section class="section glass-section" id="experience">
+      <!-- Liquid Glass -->
+      <section class="section glass-section" id="glass">
         <div class="container">
-          <p class="eyebrow">Liquid Glass</p>
-          <h2 class="section-title">Depth you can feel,<br />not blur for its own sake.</h2>
+          <h2 class="section-title">Liquid Glass, as a material.</h2>
           <div class="glass-layout">
             <div class="glass-stage">
-              <img
-                src="/shots/glass-crop.jpg"
-                alt=""
-                width="1080"
-                height="496"
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
-              />
-              <div class="glass-specimens">
-                <div class="specimen specimen-nav" aria-label="Glass bottom navigation specimen">
-                  <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-home" /></svg>
-                  <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-insights" /></svg>
-                  <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-library" /></svg>
-                  <span class="specimen-fab"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-search" /></svg></span>
+              <img src="/shots2/player-apple.jpg" alt="" width="700" height="1433" loading="lazy" decoding="async" aria-hidden="true" />
+              <div class="glass-specimens" aria-hidden="true">
+                <div class="specimen specimen-nav">
+                  <span class="msr is-active">home</span>
+                  <span class="msr">insights</span>
+                  <span class="msr">library_music</span>
+                  <span class="specimen-fab"><span class="msr">search</span></span>
                 </div>
-                <div class="specimen specimen-player" aria-label="Glass mini player specimen">
-                  <img src="/icon-512.png" alt="" width="40" height="40" />
-                  <span class="specimen-lines"><span></span><span></span></span>
-                  <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-play" /></svg>
+                <div class="specimen specimen-player">
+                  <img src="/icon-96.png" alt="" width="44" height="44" />
+                  <span class="specimen-text"><strong>Perfect</strong><small>Ed Sheeran</small></span>
+                  <span class="msr">play_arrow</span>
                 </div>
                 <div class="specimen-row">
-                  <span class="specimen-btn" aria-label="Glass icon button specimen">
-                    <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-close" /></svg>
-                  </span>
-                  <span class="specimen-btn" aria-label="Glass icon button specimen">
-                    <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-favorite" /></svg>
-                  </span>
+                  <span class="specimen-btn" aria-hidden="true"><span class="msr">close</span></span>
+                  <span class="specimen-btn" aria-hidden="true"><span class="msr">favorite</span></span>
                 </div>
               </div>
             </div>
             <div class="glass-copy">
               <p>
-                MELORA’s glass is a material, not a filter. Translucent surfaces sit over the
-                artwork and page colour, with a fine bright edge, a soft inner highlight and a
-                shadow tinted to what is underneath. Light passes through; structure stays.
+                Liquid Glass is MELORA's own material, inspired by the look of Apple's design
+                language. It is not an official Apple material, and MELORA has no affiliation
+                with Apple.
               </p>
               <p>
-                The same material system carries the bottom bar, the mini player, menus and
-                dialogs in light and dark themes, with four Now Playing styles built on one
-                shell. On the web we recreate it with layered translucency, backdrop blur and
-                inset highlights, and we switch to solid surfaces where transparency is off.
+                On this site it appears as translucent layers over a blurred backdrop, with a
+                hairline border and a highlight along the top edge. Three weights are used:
+                bar, sheet and button. Where transparency is turned off by your system
+                settings, pages fall back to solid surfaces so text stays readable.
               </p>
               <ul class="glass-points">
-                <li>
-                  <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check" /></svg>
-                  Layered blur with saturation, tuned per surface
-                </li>
-                <li>
-                  <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check" /></svg>
-                  Hairline borders and a top specular edge for definition
-                </li>
-                <li>
-                  <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check" /></svg>
-                  Solid, accessible fallbacks when transparency is reduced
-                </li>
+                <li><span class="msr" aria-hidden="true">check</span> Translucent white layers sit over backdrop blur and saturation, so artwork behind a bar or sheet still tints the surface.</li>
+                <li><span class="msr" aria-hidden="true">check</span> A hairline border and an inset top highlight give each layer a defined edge without a heavy outline.</li>
+                <li><span class="msr" aria-hidden="true">check</span> Shadows are tinted to the surface beneath, and solid fallbacks replace glass for text on busy imagery or when reduced transparency is requested.</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Features -->
+      <!-- Your story -->
+      <section class="section" id="story">
+        <div class="container story-grid">
+          <div class="story-copy">
+            <h2 class="section-title">Your story, kept on your phone.</h2>
+            <p>
+              Analytics, Wrapped and your listening receipt are built from listening history
+              recorded on your device. Local tracking is off by default, so none of this
+              exists until you turn it on in Settings.
+            </p>
+            <p>
+              Analytics shows top tracks, artists and albums, charts and period comparison
+              for the history already held on the phone. Wrapped needs local tracking on and
+              at least 30 active days, and a listening receipt needs local tracking on and
+              enough data loaded for the period you pick. One button in Settings clears
+              listening history; liked songs and downloads are kept.
+            </p>
+            <p class="story-note">
+              Screens on this page use a test install with a handful of plays, so nothing
+              personal is pictured.
+            </p>
+          </div>
+          <div class="story-shots">
+            <figure>
+              <div class="crop crop-analytics"><img src="/shots2/analytics.jpg" alt="Analytics screen with top song, listened time and quick facts" width="820" height="1678" loading="lazy" decoding="async" /></div>
+              <figcaption><strong>Analytics</strong> Top tracks, time listened and quick facts, built only from history stored on this phone.</figcaption>
+            </figure>
+            <figure>
+              <div class="crop crop-receipt"><img src="/shots2/receipt.jpg" alt="Listening receipt sheet with a printable summary of recent plays" width="820" height="1678" loading="lazy" decoding="async" /></div>
+              <figcaption><strong>Listening receipt</strong> The same history, printed as a receipt you can save and share.</figcaption>
+            </figure>
+            <figure>
+              <div class="crop crop-wrapped"><img src="/shots2/wrapped-entry.jpg" alt="Wrapped screen on a fresh install, explaining that a month of listening is needed first" width="700" height="1433" loading="lazy" decoding="async" /></div>
+              <figcaption><strong>Wrapped</strong> Needs 30 active days. On a fresh install it says so plainly.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- YouTube connection & privacy -->
+      <section class="section privacy-section" id="privacy">
+        <div class="container">
+          <h2 class="section-title">Connect YouTube, only if you want to.</h2>
+          <p class="section-lead">
+            Sign-in is optional, it happens on Google's own sign-in page through a web view,
+            and only the resulting session cookies are stored by MELORA. There is no MELORA
+            account and no MELORA sign-in: connecting YouTube is the only account involved,
+            and it uses YouTube's unofficial API rather than an official Google integration.
+          </p>
+          <div class="privacy-cols">
+            <article>
+              <span class="msr" aria-hidden="true">person</span>
+              <h3>Works without an account</h3>
+              <p>Search, browse, playback, downloads, lyrics and radio queues all work signed out. Signed out is a supported mode, not a trial or a paywall, and when YouTube refuses a playback request MELORA can retry anonymously.</p>
+            </article>
+            <article>
+              <span class="msr" aria-hidden="true">sync</span>
+              <h3>Connecting adds</h3>
+              <p>Connecting adds your YouTube library, liked songs, playlists and account switching between several signed-in accounts. It also adds personalised shelves, commenting actions, and higher-quality stream entitlements where your account already carries them.</p>
+            </article>
+            <article>
+              <span class="msr" aria-hidden="true">lock</span>
+              <h3>Your data stays yours</h3>
+              <p>The session is stored on your device, and saved account cookies in the app database are protected with encryption at rest. Credentials are entered on Google's sign-in page, and MELORA does not write cookies to logs. Playback and search requests still go to YouTube, because that is where the music comes from.</p>
+            </article>
+          </div>
+          <p class="privacy-foot">
+            Optional extras stay off until you turn them on: local listening history, sending
+            playback data back to Google, contributing lyrics, and SponsorBlock queries.
+            There is no MELORA server holding your history.
+          </p>
+        </div>
+      </section>
+
+      <!-- Under the surface -->
       <section class="section" id="features">
         <div class="container">
-          <h2 class="section-title">Built for listening,<br />finished with care.</h2>
-          <div class="bento">
-            <article class="cell cell-lyrics">
-              <img
-                src="/shots/lyrics-crop.jpg"
-                alt=""
-                width="640"
-                height="401"
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
-              />
-              <div>
-                <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-lyrics" /></svg>
-                <h3>Synced lyrics</h3>
-                <p>Line-synced and word-synced lyrics with translations and romanization.</p>
-              </div>
+          <h2 class="section-title">Under the surface.</h2>
+          <div class="rows">
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">cloud_download</span>
+              <div><h3>Offline downloads</h3><p>Download tracks to listen offline, and fully cached streamed songs are listed as playable offline without a formal download. Live broadcasts cannot be downloaded.</p></div>
             </article>
-            <article class="cell">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-download-offline" /></svg>
-              <h3>Offline downloads</h3>
-              <p>Save songs and playlists for offline listening, plus smart downloads that keep your most played songs saved.</p>
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">sync</span>
+              <div><h3>Crossfade</h3><p>With the setting on, music fades between tracks, and Auto and DJ modes can adjust fade length, tempo and key. Crossfade is skipped for video tracks, very short tracks, in Listen Together rooms and while casting.</p></div>
             </article>
-            <article class="cell">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-sync" /></svg>
-              <h3>Crossfade</h3>
-              <p>Smooth transitions shaped by each track, with tempo and key matching.</p>
+            <article class="row-item row-item-img">
+              <span class="msr" aria-hidden="true">graphic_eq</span>
+              <div><h3>Equalizer and effects</h3><p>Enable the built-in ten-band equalizer, from 31 Hz to 16 kHz with a preamp, or hand playback to a system equalizer app on Android. Delay and convolution reverb effects sit under the equalizer in Settings, and measured headphone profiles can be imported from AutoEq.</p></div>
+              <div class="crop crop-row"><img src="/shots2/equalizer.jpg" alt="Equalizer panel with presets, preamp and a ten-band curve" width="820" height="1678" loading="lazy" decoding="async" /></div>
             </article>
-            <article class="cell">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-equalizer" /></svg>
-              <h3>Ten-band equalizer</h3>
-              <p>A built-in curve with delay and convolution reverb, or hand over to your system equalizer. Profiles can be imported.</p>
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">timer</span>
+              <div><h3>Sleep timer</h3><p>Set a sleep timer and playback stops after the chosen time or at the end of the track, fading volume out over about 5 seconds.</p></div>
             </article>
-            <article class="cell">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-insights" /></svg>
-              <h3>Your listening story</h3>
-              <p>Local analytics, a year-in-music Wrapped reel and a printable listening receipt. Your history stays on your phone.</p>
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">shield</span>
+              <div><h3>SponsorBlock</h3><p>Turn SponsorBlock on and MELORA skips sponsor, intro, outro and similar segments in the categories you choose. It is off by default, and when it is on, segment queries go to the SponsorBlock API.</p></div>
             </article>
-            <article class="cell">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-music-note" /></svg>
-              <h3>Made yours</h3>
-              <p>Light and dark themes, four Now Playing styles, and Android Auto support for the road.</p>
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">thumb_down</span>
+              <div><h3>Return YouTube Dislike</h3><p>Estimated dislike counts from the Return YouTube Dislike API appear where that service is reachable.</p></div>
+            </article>
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">directions_car</span>
+              <div><h3>Android Auto</h3><p>Browse and play from an Android Auto-capable car or head unit through MELORA's car service.</p></div>
+            </article>
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">download_for_offline</span>
+              <div><h3>Smart downloads</h3><p>On Android, with local tracking on, smart downloads can auto-download your most-played recent songs, 25, 50 or 100 of them, with 50 as the default. It runs at most once a day, only on an unmetered network.</p></div>
+            </article>
+            <article class="row-item">
+              <span class="msr" aria-hidden="true">group</span>
+              <div><h3>Listen Together</h3><p>Listen Together plays the same track at the same position for everyone in a shared room, and rooms are compatible with Metrolist rooms. Rooms depend on internet access and an external server that MELORA does not run, and crossfade is off inside a room.</p></div>
             </article>
           </div>
         </div>
       </section>
 
+      <!-- Update Centre -->
+      <section class="section updates-section" id="updates">
+        <div class="container updates-grid">
+          <div class="updates-copy">
+            <h2 class="section-title">Updates you check, verify and install.</h2>
+            <p>
+              In the Full Android build, tap Check for update in Settings and MELORA looks
+              for the newest release newer than the version you have. It then picks the
+              automatic match for your build: the Universal artifact first, or otherwise
+              the first architecture your device reports support for.
+            </p>
+            <p>
+              Before anything reaches you, the downloaded file is checked twice. Its SHA-256
+              checksum must match the manifest, byte for byte, and the APK itself must carry
+              the MELORA package name, the expected version code and a signing certificate
+              from the trusted set. Any mismatch throws the download away, and nothing
+              installs until you tap install and Android's own installer confirms it.
+              Updates keep your app data, settings and downloads in place.
+            </p>
+            <ul class="glass-points">
+              <li><span class="msr" aria-hidden="true">verified</span> Checksum and signing certificate verified before install is offered</li>
+              <li><span class="msr" aria-hidden="true">check</span> Nothing installs without your tap in Android's installer</li>
+              <li><span class="msr" aria-hidden="true">check</span> Library, settings and downloads survive the update</li>
+            </ul>
+          </div>
+          <figure class="updates-shot">
+            <div class="crop crop-updates"><img src="/shots2/update-centre.jpg" alt="Settings list showing Update Centre with the installed version" width="820" height="1440" loading="lazy" decoding="async" /></div>
+            <figcaption>Update Centre lives in Settings, next to the installed version.</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <!-- Platforms -->
-      <section class="section" id="platforms">
+      <section class="section platforms-section" id="platforms">
         <div class="container">
-          <h2 class="section-title">Android first.</h2>
+          <h2 class="section-title">Android first. The rest is coming.</h2>
           <div class="platforms">
             <article class="platform platform-live">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-phone" /></svg>
+              <span class="msr" aria-hidden="true">smartphone</span>
               <h3>Android</h3>
-              <p class="platform-state"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check" /></svg> Available now</p>
-              <p>Phones and tablets, Android 8.0 and newer. The Full build is available from the official release below.</p>
-              <a class="btn btn-primary" href="#download">Download for Android</a>
+              <p class="platform-state"><span class="msr" aria-hidden="true">check</span> Available now</p>
+              <p>MELORA needs Android 8.0 or later. The Full build is available from the official release below.</p>
             </article>
             <article class="platform">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-phone" /></svg>
+              <span class="msr" aria-hidden="true">phone_iphone</span>
               <h3>iOS</h3>
               <p class="platform-state">Coming soon</p>
-              <p>There is no iOS build to download yet. Development happens in the open on GitHub.</p>
+              <p>No download is available for iOS yet. Development happens in the open on GitHub.</p>
             </article>
             <article class="platform">
-              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-headphones" /></svg>
+              <span class="msr" aria-hidden="true">computer</span>
               <h3>Desktop</h3>
               <p class="platform-state">Coming soon</p>
-              <p>A desktop edition is planned. Until it ships, MELORA for Android is the official release.</p>
+              <p>No download is available for desktop yet. Until it ships, MELORA for Android is the official release.</p>
             </article>
           </div>
         </div>
@@ -328,51 +435,58 @@
       <!-- Download -->
       <section class="section" id="download">
         <div class="container">
-          <div class="download-panel">
+          <div class="download-panel glass">
             <div class="download-copy">
-              <h2 class="section-title">Get MELORA.</h2>
+              <h2 class="section-title">Download MELORA for Android.</h2>
               <p class="version-chips mono" id="version-chips">v2.5.5 · build 67 · Full</p>
               <p>
-                Pick the APK for your device. Most modern phones use <strong>ARM64</strong>.
-                <strong>Universal</strong> contains every architecture in one larger file.
-                ARMv7 is for older 32-bit devices, and x86_64 covers emulators and x86 devices.
+                One <strong>Universal</strong> download works on every supported Android
+                architecture. Architecture-specific builds of the same release are
+                smaller downloads, listed under Advanced downloads below.
               </p>
-              <div class="arch-picker" role="group" aria-label="Choose architecture" id="arch-picker">
-                <button type="button" data-abi="arm64-v8a" class="arch-btn is-active" aria-pressed="true">ARM64</button>
-                <button type="button" data-abi="universal" class="arch-btn" aria-pressed="false">Universal</button>
-                <button type="button" data-abi="armeabi-v7a" class="arch-btn" aria-pressed="false">ARMv7</button>
-                <button type="button" data-abi="x86_64" class="arch-btn" aria-pressed="false">x86_64</button>
+              <div class="download-actions">
+                <a
+                  class="btn btn-primary btn-lg"
+                  id="download-btn"
+                  href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-universal-release.apk"
+                  download
+                >
+                  <span class="msr" aria-hidden="true">download</span>
+                  Download Universal APK
+                </a>
               </div>
-              <a
-                class="btn btn-primary btn-lg"
-                id="download-btn"
-                href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-arm64-v8a-release.apk"
-                download
-              >
-                <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-download" /></svg>
-                <span id="download-btn-label">Download ARM64 APK</span>
-              </a>
-              <p class="download-meta" id="download-meta">30.2 MB · SHA-256 verified below</p>
-              <ol class="install-steps">
-                <li>Download the APK on your phone.</li>
-                <li>If asked, allow installs from your browser or file manager.</li>
-                <li>Open the file to install. Updating an existing install keeps your library and settings.</li>
-              </ol>
+              <p class="download-meta" id="download-meta">Universal · one download for all supported Android architectures</p>
+              <p class="mono sha-line" id="universal-sha"></p>
+              <details class="other-devices">
+                <summary>Advanced downloads and checksums</summary>
+                <p>Each file below is the same release for one processor architecture, signed with the same MELORA certificate. ARM64 is the smaller download for most modern phones.</p>
+                <div class="table-wrap">
+                  <table class="checksum-table">
+                    <thead>
+                      <tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr>
+                    </thead>
+                    <tbody id="checksum-rows">
+                      <tr><td colspan="3">See the <a href="https://github.com/rakeshjagganadh/Melora/releases/tag/v2.5.5" target="_blank" rel="noopener">v2.5.5 release</a> for checksums.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </div>
-            <div class="download-checks">
-              <h3>Checksums</h3>
-              <table class="checksum-table">
-                <thead>
-                  <tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr>
-                </thead>
-                <tbody id="checksum-rows">
-                  <tr><td colspan="3">See the <a href="https://github.com/rakeshjagganadh/Melora/releases/tag/v2.5.5" target="_blank" rel="noopener">v2.5.5 release</a> for checksums.</td></tr>
-                </tbody>
-              </table>
-              <p class="mono" id="release-date">Released 2026-12-22</p>
-              <p>
-                <a href="https://github.com/rakeshjagganadh/Melora/releases/tag/v2.5.5" target="_blank" rel="noopener">Release notes for v2.5.5</a>
-              </p>
+            <div class="install-guide">
+              <h3>Install in about a minute</h3>
+              <ol class="install-steps">
+                <li><strong>Download</strong> the Universal build from the official MELORA GitHub release. It works on every supported phone.</li>
+                <li><strong>Check the file.</strong> Compare its SHA-256 checksum with the one published for that release. If they differ, delete the file and download it again.</li>
+                <li><strong>Open the file</strong> from your browser or file manager. If Android asks, allow installs from that one app only, so this source can install apps. Leave Play Protect switched on.</li>
+                <li><strong>Tap Install.</strong> A Play Protect scan message during install is normal: Play Protect scans apps before they install, including APKs you downloaded yourself.</li>
+                <li><strong>Open MELORA.</strong> Installing over an existing copy updates it in place, so your settings, library and downloads are kept.</li>
+                <li><strong>Later updates</strong> come through the Update Centre, which checks the checksum and signing certificate before handing the file to Android's installer.</li>
+              </ol>
+              <div class="blocked-box">
+                <h4>If the install is blocked</h4>
+                <p>Do not turn Play Protect off globally and do not look for ways around a block. Warnings about apps from outside the Play Store are expected for any sideloaded APK, including MELORA from GitHub Releases.</p>
+                <p>Check that the file came from the MELORA Releases page, that its checksum still matches, and that your phone runs Android 8.0 or later. Allow installs for the single browser or file manager you opened the file from, then retry. That permission is per source app, not a phone-wide setting.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -383,14 +497,14 @@
         <div class="container">
           <h2 class="section-title">Open by design.</h2>
           <p class="section-lead">
-            MELORA is free and open source under the GPL-3.0-or-later license. Every line of
-            the player, and the engine beneath it, is public.
+            MELORA is free and open source software, released under the GNU General Public
+            License version 3. Its source is published in both project repositories.
           </p>
           <div class="repo-cards">
             <a class="repo-card" href="https://github.com/rakeshjagganadh/Melora" target="_blank" rel="noopener">
               <span class="repo-card-top">
-                <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-music-note" /></svg>
-                <svg class="ic repo-arrow" aria-hidden="true"><use href="/icons.svg#i-arrow-forward" /></svg>
+                <span class="msr" aria-hidden="true">music_note</span>
+                <span class="msr repo-arrow" aria-hidden="true">arrow_outward</span>
               </span>
               <strong>Melora</strong>
               <span>The Android app: interface, playback and features.</span>
@@ -398,8 +512,8 @@
             </a>
             <a class="repo-card" href="https://github.com/rakeshjagganadh/Melora-Core" target="_blank" rel="noopener">
               <span class="repo-card-top">
-                <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-equalizer" /></svg>
-                <svg class="ic repo-arrow" aria-hidden="true"><use href="/icons.svg#i-arrow-forward" /></svg>
+                <span class="msr" aria-hidden="true">graphic_eq</span>
+                <span class="msr repo-arrow" aria-hidden="true">arrow_outward</span>
               </span>
               <strong>Melora-Core</strong>
               <span>The shared engine: data, services and playback.</span>
@@ -408,8 +522,10 @@
           </div>
           <p class="attribution">
             MELORA started as an experiment, built on the foundation of SimpMusic, an
-            open-source project that made this journey possible. We are grateful to the
-            original SimpMusic creators and everyone who made this possible.
+            open-source project that made this journey possible. It is an independent
+            client, not an official YouTube, YouTube Music or Google client, and it claims
+            no partnership with any of them. We are grateful to the original SimpMusic
+            creators and everyone who made this possible.
           </p>
         </div>
       </section>
@@ -419,7 +535,7 @@
       <div class="container footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#top" aria-label="Back to top">
-            <img class="brand-icon" src="/icon-512.png" alt="" width="34" height="34" />
+            <img class="brand-icon" src="/icon-96.png" alt="" width="34" height="34" />
             <span class="brand-word">MELORA</span>
           </a>
           <p>Music, wrapped in glass.<br />A premium Android music player.</p>
@@ -427,8 +543,9 @@
         <nav aria-label="Product">
           <h3>Product</h3>
           <ul>
-            <li><a href="#showcase">Showcase</a></li>
-            <li><a href="#features">Features</a></li>
+            <li><a href="#tour">Tour</a></li>
+            <li><a href="#glass">Liquid Glass</a></li>
+            <li><a href="#story">Your story</a></li>
             <li><a href="#download">Download</a></li>
           </ul>
         </nav>
@@ -438,19 +555,21 @@
             <li><a href="https://github.com/rakeshjagganadh/Melora" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://github.com/rakeshjagganadh/Melora/releases" target="_blank" rel="noopener">Releases</a></li>
             <li><a href="https://github.com/rakeshjagganadh/Melora-Core" target="_blank" rel="noopener">Melora-Core</a></li>
+            <li><a href="#updates">Update Centre</a></li>
           </ul>
         </nav>
         <nav aria-label="Legal">
           <h3>Legal</h3>
           <ul>
             <li><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0 license</a></li>
+            <li><a href="#privacy">Privacy</a></li>
             <li><a href="#open-source">Attribution</a></li>
           </ul>
         </nav>
       </div>
       <div class="container footer-bottom">
-        <p>© <span id="year">2026</span> MELORA contributors. Released under GPL-3.0-or-later.</p>
-        <p>This site sets no cookies and runs no analytics.</p>
+        <p>© <span id="year">2026</span> MELORA contributors. Released under GPL-3.0.</p>
+        <p>This website sets no cookies and runs no analytics.</p>
       </div>
     </footer>
 
