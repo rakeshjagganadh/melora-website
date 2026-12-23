@@ -92,7 +92,7 @@
               <a
                 class="btn btn-primary"
                 id="hero-download"
-                href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-arm64-v8a-release.apk"
+                href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-universal-release.apk"
               >
                 <span class="msr" aria-hidden="true">download</span>
                 Download for Android
@@ -440,30 +440,26 @@
               <h2 class="section-title">Download MELORA for Android.</h2>
               <p class="version-chips mono" id="version-chips">v2.5.5 · build 67 · Full</p>
               <p>
-                MELORA publishes several builds of the same release, matched to your phone's
-                processor architecture. Most Android phones use <strong>ARM64</strong>, so
-                that is the download to start with. If your phone is not ARM64, the
-                <strong>Universal</strong> build covers the architectures MELORA ships for,
-                and older or less common devices are listed under Other devices below.
+                One <strong>Universal</strong> download works on every supported Android
+                architecture. Architecture-specific builds of the same release are
+                smaller downloads, listed under Advanced downloads below.
               </p>
               <div class="download-actions">
                 <a
                   class="btn btn-primary btn-lg"
                   id="download-btn"
-                  href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-arm64-v8a-release.apk"
+                  href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-universal-release.apk"
                   download
                 >
                   <span class="msr" aria-hidden="true">download</span>
-                  Download for Android
-                </a>
-                <a class="btn btn-ghost" id="universal-btn" href="https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5/Melora-full-universal-release.apk">
-                  Universal APK
+                  Download Universal APK
                 </a>
               </div>
-              <p class="download-meta" id="download-meta">ARM64 · recommended for most phones</p>
+              <p class="download-meta" id="download-meta">Universal · one download for all supported Android architectures</p>
+              <p class="mono sha-line" id="universal-sha"></p>
               <details class="other-devices">
-                <summary>Other devices and checksums</summary>
-                <p>ARMv7 is for older 32-bit Android devices. x86_64 is for emulators and x86 devices. The ARM64 and Universal checksums are on the release page linked below. Every file is the same release, signed with the same MELORA certificate.</p>
+                <summary>Advanced downloads and checksums</summary>
+                <p>Each file below is the same release for one processor architecture, signed with the same MELORA certificate. ARM64 is the smaller download for most modern phones.</p>
                 <div class="table-wrap">
                   <table class="checksum-table">
                     <thead>
@@ -479,7 +475,7 @@
             <div class="install-guide">
               <h3>Install in about a minute</h3>
               <ol class="install-steps">
-                <li><strong>Download</strong> the ARM64 build, or the Universal build if you are unsure which architecture your phone uses, from the official MELORA GitHub release.</li>
+                <li><strong>Download</strong> the Universal build from the official MELORA GitHub release. It works on every supported phone.</li>
                 <li><strong>Check the file.</strong> Compare its SHA-256 checksum with the one published for that release. If they differ, delete the file and download it again.</li>
                 <li><strong>Open the file</strong> from your browser or file manager. If Android asks, allow installs from that one app only, so this source can install apps. Leave Play Protect switched on.</li>
                 <li><strong>Tap Install.</strong> A Play Protect scan message during install is normal: Play Protect scans apps before they install, including APKs you downloaded yourself.</li>

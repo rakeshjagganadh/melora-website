@@ -101,10 +101,18 @@ if (chips) {
   const date = RELEASE.publishedAt.replaceAll("-", "‑");
   chips.textContent = `v${RELEASE.versionName} · build ${RELEASE.versionCode} · Full · ${date}`;
 }
+const universal = RELEASE.assets.find((a) => a.abi === "universal") ?? RELEASE.assets[0];
+for (const id of ["hero-download", "download-btn"]) {
+  const btn = document.getElementById(id);
+  if (btn) btn.href = assetUrl(universal);
+}
+const universalSha = document.getElementById("universal-sha");
+if (universalSha) universalSha.textContent = `SHA-256 ${universal.sha256}`;
+
 const tbody = document.getElementById("checksum-rows");
 if (tbody) {
-  // The disclosure covers only the builds not offered as primary buttons above.
-  const others = RELEASE.assets.filter((a) => a.abi === "armeabi-v7a" || a.abi === "x86_64");
+  // Advanced downloads: the architecture-specific builds behind the disclosure.
+  const others = RELEASE.assets.filter((a) => a.abi !== "universal");
   tbody.replaceChildren(
     ...others.map((asset) => {
       const row = document.createElement("tr");
@@ -113,7 +121,10 @@ if (tbody) {
       link.className = "file-name";
       link.href = assetUrl(asset);
       link.textContent = asset.fileName;
-      name.append(link);
+      const note = document.createElement("span");
+      note.className = "file-note";
+      note.textContent = asset.note;
+      name.append(link, note);
       const size = document.createElement("td");
       size.className = "mono size";
       size.textContent = formatSize(asset.sizeBytes);
@@ -132,6 +143,6 @@ if (tbody) {
 
 const downloadMeta = document.getElementById("download-meta");
 if (downloadMeta) {
-  const arm64 = RELEASE.assets.find((a) => a.abi === "arm64-v8a") ?? RELEASE.assets[0];
-  downloadMeta.textContent = `ARM64 · ${formatSize(arm64.sizeBytes)} · recommended for most phones`;
+  downloadMeta.textContent =
+    `Universal · ${formatSize(universal.sizeBytes)} · one download for all supported Android architectures`;
 }
