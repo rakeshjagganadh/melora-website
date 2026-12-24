@@ -95,59 +95,44 @@
         </div>
       </section>
 
-      <!-- Chapters (horizontal storytelling on desktop, stacked on mobile) -->
+      <!-- Chapters: pinned crossfade stage on desktop, stacked on mobile -->
       <section class="chapters" id="chapters">
-        <div class="chapter-progress" aria-hidden="true"><span id="chapter-progress-bar"></span></div>
-        <div class="chapter-dots" role="group" aria-label="Experience chapters">
-          <button type="button" data-chapter="0" aria-label="Go to chapter 1, Home">01</button>
-          <button type="button" data-chapter="1" aria-label="Go to chapter 2, Now Playing">02</button>
-          <button type="button" data-chapter="2" aria-label="Go to chapter 3, Lyrics">03</button>
-          <button type="button" data-chapter="3" aria-label="Go to chapter 4, Library">04</button>
-          <button type="button" data-chapter="4" aria-label="Go to chapter 5, Search">05</button>
-        </div>
-        <div class="hpin">
-          <div class="htrack" id="htrack">
-            <article class="chapter">
-              <p class="chapter-index">01</p>
-              <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/home-tour.jpg" alt="Home screen with music shelves and mood chips" width="820" height="1681" loading="lazy" decoding="async" /></div></div>
-              <div class="chapter-copy">
-                <h2>Home, where you left off</h2>
-                <p>Your Home surfaces music from YouTube Music and YouTube, and it works signed out. Some shelves, including the live Station shelf, appear only when you are signed in to YouTube.</p>
-              </div>
-            </article>
-            <article class="chapter">
-              <p class="chapter-index">02</p>
-              <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/player-apple.jpg" alt="Now Playing screen with artwork, progress and transport controls" width="700" height="1433" loading="lazy" decoding="async" /></div></div>
-              <div class="chapter-copy">
-                <h2>Now Playing, your way</h2>
-                <p>Four layouts to pick from in Settings. Keep listening in the background with the screen off, reorder the queue, and let radio keep it going when the queue runs out.</p>
-              </div>
-            </article>
-            <article class="chapter">
-              <p class="chapter-index">03</p>
-              <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/lyrics.jpg" alt="Now Playing screen with artwork, transport controls and a lyric line visible" width="820" height="1678" loading="lazy" decoding="async" /></div></div>
-              <div class="chapter-copy">
-                <h2>Lyrics that follow</h2>
-                <p>Synced lyrics, word-synced where a provider has them, from SimpMusic Lyrics, YouTube, LRCLIB, BetterLyrics or Spotify. Cached offline where available. Shift the timing, switch the style, or write your own.</p>
-              </div>
-            </article>
-            <article class="chapter">
-              <p class="chapter-index">04</p>
-              <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/library.jpg" alt="Library with favorites, most played, downloaded and cached collections" width="820" height="1678" loading="lazy" decoding="async" /></div></div>
-              <div class="chapter-copy">
-                <h2>Library, on device</h2>
-                <p>Liked songs, local playlists and downloads live on your phone. Monthly recap playlists appear in Library when local listening history is on.</p>
-              </div>
-            </article>
-            <article class="chapter">
-              <p class="chapter-index">05</p>
-              <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/search.jpg" alt="Search results for songs and artists" width="820" height="1678" loading="lazy" decoding="async" /></div></div>
-              <div class="chapter-copy">
-                <h2>Find it. Hear it.</h2>
-                <p>Search YouTube Music and YouTube, play audio or video, and on Android identify a song playing nearby with a 12 second recording right from Search.</p>
-              </div>
-            </article>
+        <div class="chapter-stage" id="chapter-stage">
+          <div class="chapter-chrome">
+            <div class="chapter-progress" aria-hidden="true"><span id="chapter-progress-bar"></span></div>
+            <div class="chapter-dots" role="group" aria-label="Experience chapters">
+              <button type="button" data-chapter="0" aria-label="Go to chapter 1, Home">01</button>
+              <button type="button" data-chapter="1" aria-label="Go to chapter 2, Now Playing">02</button>
+              <button type="button" data-chapter="2" aria-label="Go to chapter 3, Lyrics">03</button>
+              <button type="button" data-chapter="3" aria-label="Go to chapter 4, Library">04</button>
+              <button type="button" data-chapter="4" aria-label="Go to chapter 5, Search">05</button>
+            </div>
           </div>
+          <article class="chapter" data-chapter-panel>
+            <p class="chapter-index">01</p>
+            <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/home-tour.jpg" alt="Home screen with music shelves and mood chips" width="820" height="1681" loading="lazy" decoding="async" /></div></div>
+            <div class="chapter-copy"><h2>Home, where you left off</h2><p>Your Home surfaces music from YouTube Music and YouTube, and it works signed out. Some shelves, including the live Station shelf, appear only when you are signed in to YouTube.</p></div>
+          </article>
+          <article class="chapter" data-chapter-panel>
+            <p class="chapter-index">02</p>
+            <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/player-apple.jpg" alt="Now Playing screen with artwork, progress and transport controls" width="700" height="1433" loading="lazy" decoding="async" /></div></div>
+            <div class="chapter-copy"><h2>Now Playing, your way</h2><p>Four layouts to pick from in Settings. Keep listening in the background with the screen off, reorder the queue, and let radio keep it going when the queue runs out.</p></div>
+          </article>
+          <article class="chapter" data-chapter-panel>
+            <p class="chapter-index">03</p>
+            <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/lyrics.jpg" alt="Now Playing screen with artwork, transport controls and a lyric line visible" width="820" height="1678" loading="lazy" decoding="async" /></div></div>
+            <div class="chapter-copy"><h2>Lyrics that follow</h2><p>Synced lyrics, word-synced where a provider has them, from SimpMusic Lyrics, YouTube, LRCLIB, BetterLyrics or Spotify. Cached offline where available. Shift the timing, switch the style, or write your own.</p></div>
+          </article>
+          <article class="chapter" data-chapter-panel>
+            <p class="chapter-index">04</p>
+            <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/library.jpg" alt="Library with favorites, most played, downloaded and cached collections" width="820" height="1678" loading="lazy" decoding="async" /></div></div>
+            <div class="chapter-copy"><h2>Library, on device</h2><p>Liked songs, local playlists and downloads live on your phone. Monthly recap playlists appear in Library when local listening history is on.</p></div>
+          </article>
+          <article class="chapter" data-chapter-panel>
+            <p class="chapter-index">05</p>
+            <div class="chapter-shot"><div class="phone-frame sm"><img src="/shots2/search.jpg" alt="Search results for songs and artists" width="820" height="1678" loading="lazy" decoding="async" /></div></div>
+            <div class="chapter-copy"><h2>Find it. Hear it.</h2><p>Search YouTube Music and YouTube, play audio or video, and on Android identify a song playing nearby with a 12 second recording right from Search.</p></div>
+          </article>
         </div>
       </section>
 

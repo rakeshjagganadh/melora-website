@@ -241,11 +241,14 @@ if (!reducedMotion) {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: -80, duration: 1.2 });
-      else {
-        const y = target.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: "smooth" });
-      }
+      const pinTop = document.querySelector(".pin-spacer");
+      const pinTopY = pinTop ? pinTop.getBoundingClientRect().top + window.scrollY : null;
+      const y = target.getBoundingClientRect().top + window.scrollY - 80;
+      // Anchor inside the pinned chapters section: land at the pin start, not mid-pin.
+      const inPin = pinTop && target.closest("#chapters") && y > pinTopY;
+      const destY = inPin ? pinTopY : y;
+      if (lenis) lenis.scrollTo(destY, { duration: 1.2 });
+      else window.scrollTo({ top: destY, behavior: "smooth" });
       history.pushState(null, "", id);
     });
   });
@@ -267,39 +270,77 @@ if (!reducedMotion) {
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 },
   });
 
-  // Horizontal chapters on desktop only, with progress bar + chapter dots.
+  // Chapters: pin ONLY the 100svh stage (progress + dots sit above the pin and
+  // still take space). Vertical scroll drives a hold + crossfade timeline
+  // between absolutely-positioned panels. No horizontal track, no 100vw.
   const progressBar = document.getElementById("chapter-progress-bar");
-  const mm = gsap.matchMedia();
-  let chapterTween = null;
-  mm.add("(min-width: 1024px)", () => {
-    const track = document.getElementById("htrack");
-    const getScroll = () => track.scrollWidth - window.innerWidth;
-    const tween = gsap.to(track, {
-      x: () => -getScroll(),
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".chapters", start: "top top", end: () => `+=${getScroll()}`,
-        scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: (self) => { if (progressBar) progressBar.style.transform = `scaleX(${self.progress})`; },
-      },
+  const chapterPanels = [...document.querySelectorAll("[data-chapter-panel]")];
+  const chapterTriggers = [];
+  if (chapterPanels.length) {
+    chapterPanels[0].classList.add("is-active");
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      // No-overlap sequencing: each panel fully fades out before the next fades
+      // in, then holds. Settled states are therefore always a single panel.
+      const HOLD = 1.4, OUT = 0.35, IN = 0.35;
+      const SEG = HOLD + OUT + IN;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#chapter-stage", start: "top top",
+          end: () => `+=${(chapterPanels.length - 1) * SEG * 100}%`,
+          scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const settled = Math.round(p * (chapterPanels.length - 1));
+            if (progressBar) progressBar.style.transform = `scaleX(${p})`;
+            chapterPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === settled));
+          },
+        },
+      });
+      chapterPanels.forEach((panel, i) => {
+        const segStart = i * SEG;
+        if (i === chapterPanels.length - 1) {
+          tl.to({}, { duration: HOLD }, segStart + IN); // tail dwell so the last chapter settles
+        }
+        if (i === 0) {
+          tl.set(panel, { autoAlpha: 1, y: 0 }, 0);
+        } else {
+          tl.fromTo(panel, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: IN, ease: "power2.out" }, segStart - IN);
+          chapterTriggers[i] = () => tl.scrollTrigger.start + ((segStart + IN / 2 + (i === chapterPanels.length - 1 ? HOLD * 0.7 : HOLD * 0.5)) / tl.duration()) * (tl.scrollTrigger.end - tl.scrollTrigger.start);
+        }
+        if (i < chapterPanels.length - 1) {
+          tl.to(panel, { autoAlpha: 0, y: -24, duration: OUT, ease: "power2.in" }, segStart + HOLD);
+        }
+      });
+      const refreshAll = () => ScrollTrigger.refresh();
+      window.addEventListener("resize", refreshAll);
+      if (document.fonts?.ready) document.fonts.ready.then(refreshAll);
+      return () => {
+        window.removeEventListener("resize", refreshAll);
+        tl.scrollTrigger?.kill();
+        tl.kill();
+        chapterPanels.forEach((panel, i) => {
+          gsap.set(panel, { clearProps: "opacity,visibility,transform" });
+          panel.classList.toggle("is-active", i === 0);
+        });
+        if (progressBar) progressBar.style.transform = "scaleX(0)";
+      };
     });
-    chapterTween = tween;
-    return () => { if (chapterTween === tween) chapterTween = null; tween.scrollTrigger?.kill(); tween.kill(); gsap.set(track, { x: 0 }); };
-  });
-  document.querySelectorAll("[data-chapter]").forEach((dot) => {
-    dot.addEventListener("click", () => {
-      const idx = Number(dot.dataset.chapter);
-      const panels = document.querySelectorAll(".chapter");
-      const st = chapterTween?.scrollTrigger;
-      if (st && window.innerWidth >= 1024) {
-        const y = st.start + (idx / Math.max(1, panels.length - 1)) * (st.end - st.start);
-        if (lenis) lenis.scrollTo(y, { duration: 1.1 });
-        else window.scrollTo({ top: y, behavior: "smooth" });
-      } else {
-        panels[idx]?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-      }
+    document.querySelectorAll("[data-chapter]").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.chapter);
+        const y = chapterTriggers[idx]?.();
+        if (y != null && window.innerWidth >= 1024) {
+          if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+          else window.scrollTo({ top: y, behavior: "smooth" });
+        } else if (idx === 0) {
+          document.getElementById("chapters")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        } else {
+          chapterPanels[idx]?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        }
+      });
     });
-  });
+  }
   window.addEventListener("load", () => ScrollTrigger.refresh());
 }
 
@@ -318,6 +359,8 @@ async function initGL() {
   const cores = navigator.hardwareConcurrency || 4;
   const weak = smallScreen || cores <= 4;
   const tier = weak ? "B" : "A";
+  // Tier C: poster only on very small screens (spec: <640px).
+  if (window.innerWidth < 640) return;
 
   let THREE, RoomEnvironment;
   try {
@@ -342,41 +385,63 @@ async function initGL() {
   camera.position.set(0, 0, baseZ);
 
   const group = new THREE.Group();
-  group.position.x = smallScreen ? 0 : 2.6;
+  group.position.x = smallScreen ? 0 : 1.4;
   scene.add(group);
 
-  // Opaque artwork disc the torus encircles and refracts.
-  const tex = new THREE.TextureLoader().load("/shots2/player-apple.jpg");
-  tex.colorSpace = THREE.SRGBColorSpace;
-  // Authored square crop of the artwork (middle band of the portrait capture).
-  tex.repeat.set(1, 0.52);
-  tex.offset.set(0, 0.38);
-  const disc = new THREE.Mesh(
-    new THREE.CircleGeometry(1.72, 64),
-    new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }),
-  );
-  disc.material.color.setScalar(0.82);
-  disc.position.z = -0.7;
-  group.add(disc);
+  // Waveform sculpture: instanced bars whose heights are displaced by layered
+  // sines (read from the scroll proxy + time), anchored by floating artwork tiles.
+  const BAR_COUNT = tier === "A" ? 56 : 32;
+  const barGeo = new THREE.BoxGeometry(0.09, 1, 0.09);
+  barGeo.translate(0, 0.5, 0);
+  const barMat = new THREE.MeshStandardMaterial({ color: 0xe8e4d2, roughness: 0.35, metalness: 0.1, emissive: 0x1c2410, emissiveIntensity: 0.6 });
+  const bars = new THREE.InstancedMesh(barGeo, barMat, BAR_COUNT);
+  bars.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  const dummy = new THREE.Object3D();
+  group.add(bars);
 
-  const glow = new THREE.Mesh(
-    new THREE.CircleGeometry(2.9, 48),
-    new THREE.MeshBasicMaterial({ color: 0x2a3d16, transparent: true, opacity: 0.4 }),
-  );
-  glow.position.z = -1.4;
-  group.add(glow);
+  // Sleeve planes standing in the bar field: authored crops of real artwork.
+  function cropTex(url, rx, ry, w, h) {
+    const t = new THREE.TextureLoader().load(url);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.repeat.set(w, h);
+    t.offset.set(rx, ry);
+    t.anisotropy = 4;
+    return t;
+  }
+  const tileBackMat = new THREE.MeshStandardMaterial({ color: 0x141c12, roughness: 0.6 });
+  function makeTile(tex, w, hgt, x, y, z, ry) {
+    const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+    mat.color.setScalar(0.88);
+    const geo = new THREE.PlaneGeometry(w, hgt);
+    const m = new THREE.Group();
+    const front = new THREE.Mesh(geo, mat);
+    const back = new THREE.Mesh(geo, tileBackMat);
+    back.position.z = -0.02;
+    back.rotation.y = Math.PI;
+    m.add(back, front);
+    m.position.set(x, y, z);
+    m.rotation.y = ry;
+    return m;
+  }
+  const tiles = [
+    // Classic artwork square (anchor), Apple top band, Home song tiles.
+    makeTile(cropTex("/shots2/player-classic.jpg", 0.14, 0.34, 0.72, 0.34), 2.5, 2.5, -0.6, 0.55, -1.1, 0.34),
+    makeTile(cropTex("/shots2/player-apple.jpg", 0, 0.62, 1, 0.38), 2.9, 1.5, 2.5, 1.15, -2.3, -0.42),
 
-  const torusMat = tier === "A"
-    ? new THREE.MeshPhysicalMaterial({
-        transmission: 1, thickness: 1.4, roughness: 0.07, ior: 1.45,
-        attenuationColor: new THREE.Color(0xe6f2cf), attenuationDistance: 4.5,
-        clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.7,
-        ...(THREE.MeshPhysicalMaterial.prototype.hasOwnProperty("dispersion") || true ? { dispersion: 2.5 } : {}),
-      })
-    : new THREE.MeshPhongMaterial({ color: 0xdfe8d8, transparent: true, opacity: 0.32, shininess: 120, specular: 0xffffff });
-  const torus = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.42, 48, 160), torusMat);
-  torus.rotation.x = 0.42;
-  group.add(torus);
+  ];
+  tiles.forEach((t) => group.add(t));
+
+  // Two thin frosted glass slabs peeking behind the sleeves (depth, no transmission pass).
+  const slabMat = new THREE.MeshPhongMaterial({ color: 0xdfe8d8, transparent: true, opacity: 0.13, shininess: 140, specular: 0xffffff });
+  const slab = new THREE.Group();
+  const s1 = new THREE.Mesh(new THREE.BoxGeometry(2.7, 2.7, 0.06), slabMat);
+  s1.position.set(-0.9, 0.8, -1.7);
+  s1.rotation.set(0.1, 0.35, 0.05);
+  const s2 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.05, 0.06), slabMat);
+  s2.position.set(2.2, -0.2, -1.9);
+  s2.rotation.set(-0.08, -0.3, -0.04);
+  slab.add(s1, s2);
+  group.add(slab);
 
   const key = new THREE.PointLight(0xffffff, 60, 0, 1.8);
   key.position.set(4, 3, 5);
@@ -416,7 +481,8 @@ async function initGL() {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    baseZ = camera.aspect < 0.75 ? 11.4 : camera.aspect < 1.15 ? 9.2 : 8.4;
+    baseZ = camera.aspect < 0.75 ? 11.4 : camera.aspect < 1.15 ? 9.6 : 8.4;
+    group.position.x = camera.aspect < 1.15 ? 0 : 1.4;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(wrap);
@@ -450,9 +516,28 @@ async function initGL() {
     camera.position.x = pointerX * 0.35;
     camera.position.y = -pointerY * 0.22;
     camera.lookAt(0, 0, 0);
-    group.rotation.y = curP * 0.85 + pointerX * 0.06 + Math.sin(now * 0.00016) * 0.05;
-    group.rotation.x = 0.08 + pointerY * 0.04;
-    torus.rotation.z = now * 0.00008;
+    group.rotation.y = pointerX * 0.07 + Math.sin(now * 0.00016) * 0.04;
+    group.rotation.x = 0.05 + pointerY * 0.03;
+    // Waveform displacement: layered sines driven by time + scroll progress.
+    const energy = 0.55 + curP * 0.9;
+    for (let i = 0; i < BAR_COUNT; i++) {
+      const n = i / (BAR_COUNT - 1);
+      const x = (n - 0.5) * 7.2;
+      const hgt = 0.25
+        + Math.abs(Math.sin(n * 9 + now * 0.0011)) * 1.5 * energy
+        + Math.abs(Math.sin(n * 23 - now * 0.0019)) * 0.85 * energy;
+      dummy.position.set(x, -1.15, -0.4 + Math.sin(n * Math.PI) * 0.7);
+      dummy.scale.set(1, Math.min(hgt, 3.1), 1);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      bars.setMatrixAt(i, dummy.matrix);
+    }
+    bars.instanceMatrix.needsUpdate = true;
+    slab.position.y = Math.sin(now * 0.0006) * 0.05;
+    tiles.forEach((tile, i) => {
+      tile.userData.baseY = tile.userData.baseY ?? tile.position.y;
+      tile.position.y = tile.userData.baseY + Math.sin(now * 0.0008 + i * 1.7) * 0.06;
+    });
     particles.rotation.y = now * 0.000012;
     renderer.render(scene, camera);
   }
