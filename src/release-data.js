@@ -1,35 +1,36 @@
 // Single source of truth for release information shown on this site.
 // Update this file (only) when a new MELORA release is published, then redeploy.
-// Values verified against the GitHub release API and distribution/updates.json.
+// Values verified against the GitHub release API (asset digests) for v2.5.6.
 
 export const RELEASE = {
-  versionName: "2.5.5",
-  versionCode: 67,
-  tag: "v2.5.5",
-  publishedAt: "2026-12-22",
+  versionName: "2.5.6",
+  versionCode: 68,
+  tag: "v2.5.6",
+  publishedAt: "2026-12-23",
   packageId: "org.melora.music",
-  releaseUrl: "https://github.com/rakeshjagganadh/Melora/releases/tag/v2.5.5",
+  releaseUrl: "https://github.com/rakeshjagganadh/Melora/releases/tag/v2.5.6",
   downloadBaseUrl:
-    "https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.5",
-  // recommended first: most Android phones ship ARM64.
+    "https://github.com/rakeshjagganadh/Melora/releases/download/v2.5.6",
+  // Universal first: one download for every supported architecture.
+  // Architecture-specific builds live under Advanced downloads.
   assets: [
-    {
-      abi: "arm64-v8a",
-      label: "ARM64",
-      fileName: "Melora-full-arm64-v8a-release.apk",
-      sizeBytes: 30251843,
-      sha256:
-        "f641f227ae76e474a82e48d666ca8155817e7e0c1c0b62445a65093ab72530de",
-      note: "Recommended for most modern phones",
-    },
     {
       abi: "universal",
       label: "Universal",
       fileName: "Melora-full-universal-release.apk",
       sizeBytes: 58234454,
       sha256:
-        "d55b1a43bf8bc04dc14c74d22740b6242167852aed3fddb73f2a887115eb38f0",
-      note: "Contains all architectures, largest download",
+        "47223b73150288916f0baa811d438eafa9af2273edf1a2a59fa2ad4efe197f3e",
+      note: "One download for all supported Android architectures",
+    },
+    {
+      abi: "arm64-v8a",
+      label: "ARM64",
+      fileName: "Melora-full-arm64-v8a-release.apk",
+      sizeBytes: 30251843,
+      sha256:
+        "c7c216e80b853d9d9a4ac28341a53b536e1afdd1ddfed6319513fed772fac9ee",
+      note: "Recommended for most modern phones",
     },
     {
       abi: "armeabi-v7a",
@@ -37,7 +38,7 @@ export const RELEASE = {
       fileName: "Melora-full-armeabi-v7a-release.apk",
       sizeBytes: 30210966,
       sha256:
-        "ec3babc06c021816ff180113782386b648f795b8b892cbc5ce71ad939f27a723",
+        "316aee9176916dc4bd5453217a20190f888dd8f96215509c28e729fc04d533ba",
       note: "For older 32-bit ARM devices",
     },
     {
@@ -46,7 +47,7 @@ export const RELEASE = {
       fileName: "Melora-full-x86_64-release.apk",
       sizeBytes: 31726349,
       sha256:
-        "c3399f080b861fad96144d11ff8afef2e1f702a3b47a80e5b6eda0cefc3d2080",
+        "2bd8fe46efe1f4f26dc14c542d987985407c7c3c10be88a0c419db22fb4f2724",
       note: "For emulators and x86 devices",
     },
   ],
