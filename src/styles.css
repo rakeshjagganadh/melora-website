@@ -864,6 +864,7 @@ a { color: inherit; }
 @media (max-width: 430px) {
   .container { width: calc(100% - 2rem); }
   .hero-platforms { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+  .hero-platforms [aria-hidden="true"] { display: none; }
   .download-actions { flex-direction: column; }
   .download-actions .btn { width: 100%; }
 }
